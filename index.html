@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d332e">
+  <meta name="description" content="CHKOBA en ligne, le jeu de cartes tunisien sur iPhone. Jouez en local ou avec vos amis en ligne, sans créer de compte.">
+  <title>CHKOBA en ligne — Le jeu de cartes tunisien sur iPhone</title>
+  <style>
+    :root { color-scheme: dark; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #08231f; color: #f5f8f3; line-height: 1.6; }
+    a { color: inherit; }
+    .wrap { width: min(1040px, calc(100% - 40px)); margin: auto; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 28px 0; }
+    .brand { font-size: 1.18rem; font-weight: 800; letter-spacing: -.025em; text-decoration: none; }
+    .brand span { color: #c5e8a2; }
+    .support { text-decoration: none; color: #d4e3d5; font-size: .95rem; }
+    .support:hover, .support:focus-visible { text-decoration: underline; }
+    main { padding: 48px 0 75px; }
+    .hero { display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; gap: 55px; }
+    .eyebrow { display: inline-block; color: #c4e89f; background: #1c4636; border: 1px solid #38654e; border-radius: 999px; padding: 5px 14px; font-weight: 650; font-size: .84rem; }
+    h1 { margin: 23px 0 17px; line-height: 1.07; font-size: clamp(2.6rem, 6vw, 4.6rem); letter-spacing: -.06em; }
+    h1 em { font-style: normal; color: #c4e89f; }
+    .intro { font-size: 1.15rem; max-width: 540px; color: #d0dfd5; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; padding: 14px 21px; border-radius: 12px; text-decoration: none; font-weight: 750; min-height: 49px; transition: transform .15s; }
+    .button:hover { transform: translateY(-2px); }
+    .primary { background: #d3eeae; color: #103327; }
+    .secondary { border: 1px solid #658479; color: #eef4ed; }
+    .table { aspect-ratio: 1; border-radius: 33px; background: radial-gradient(circle at 45% 40%, #2f7653 0, #164636 58%, #102e2a 100%); box-shadow: inset 0 0 0 2px #427353, 0 30px 80px #0005; display: grid; place-items: center; position: relative; overflow: hidden; }
+    .table:before { content: ""; position: absolute; inset: 12%; border: 2px solid #ffffff20; border-radius: 50%; }
+    .playing-card { position: absolute; width: 27%; height: 39%; background: #fffcf5; color: #193c30; border-radius: 12px; box-shadow: 0 12px 22px #041a1690; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; font-weight: 800; font-size: clamp(1.4rem, 4vw, 3rem); border: 5px solid #fff; }
+    .playing-card small { font-size: .65em; }
+    .one { transform: translate(-53%, 9%) rotate(-17deg); }
+    .two { transform: translate(12%, -4%) rotate(13deg); color: #b72d3c; }
+    .three { transform: translate(72%, 16%) rotate(27deg); }
+    .note { text-align: center; color: #acceb8; margin-top: 60px; font-size: .9rem; }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 67px; }
+    .feature { background: #12362f; border: 1px solid #2e5448; border-radius: 20px; padding: 24px; }
+    .feature strong { display: block; font-size: 1.1rem; margin-bottom: 7px; }
+    .feature p { margin: 0; color: #ccdad0; }
+    footer { border-top: 1px solid #2c5045; padding: 23px 0 35px; color: #bdd2c3; font-size: .92rem; }
+    .foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    @media (max-width: 760px) {
+      header { padding: 20px 0; }
+      main { padding: 20px 0 55px; }
+      .hero { grid-template-columns: 1fr; gap: 36px; }
+      .table { width: min(100%, 410px); margin: 0 auto; }
+      .features { grid-template-columns: 1fr; margin-top: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="/">🃏 CHKOBA <span>en ligne</span></a>
+      <a class="support" href="https://ziedtbini.github.io/tunisian-chkoba-game/support.html">Assistance ↗</a>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="title">
+        <div>
+          <span class="eyebrow">🇹🇳 Jeu de cartes tunisien · iOS</span>
+          <h1 id="title">La Chkoba,<br><em>où que vous soyez.</em></h1>
+          <p class="intro">Retrouvez le plaisir de la Chkoba sur iPhone. Jouez en local ou retrouvez vos amis en ligne, sans création de compte.</p>
+          <div class="actions">
+            <a class="button primary" href="https://apps.apple.com/app/id6759814519">Télécharger sur l’App Store ↗</a>
+            <a class="button secondary" href="https://ziedtbini.github.io/tunisian-chkoba-game/support.html">Besoin d’aide ?</a>
+          </div>
+        </div>
+        <div class="table" role="img" aria-label="Illustration de trois cartes sur un tapis de jeu vert">
+          <div class="playing-card one" aria-hidden="true">7<small>♣</small></div>
+          <div class="playing-card two" aria-hidden="true">3<small>♥</small></div>
+          <div class="playing-card three" aria-hidden="true">A<small>♠</small></div>
+        </div>
+      </section>
+      <section class="features" aria-label="Fonctionnalités">
+        <div class="feature"><strong>🃏 La Chkoba classique</strong><p>Le jeu de cartes tunisien à portée de main.</p></div>
+        <div class="feature"><strong>📱 Modes locaux</strong><p>Accédez aux modes locaux directement depuis le menu principal.</p></div>
+        <div class="feature"><strong>🌐 Partie en ligne</strong><p>Créez un salon et invitez un ami avec un code.</p></div>
+      </section>
+      <p class="note">Disponible sur iPhone via l’App Store.</p>
+    </main>
+    <footer>
+      <div class="foot">
+        <span>© 2026 CHKOBA en ligne · Zied Tbini</span>
+        <a href="https://ziedtbini.github.io/tunisian-chkoba-game/support.html">Support</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
