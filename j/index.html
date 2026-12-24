@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Chkobba en ligne : on t'invite à jouer</title>
+<meta property="og:title" content="Un ami t'invite à jouer">
+<meta property="og:description" content="Chkobba en ligne · touche pour rejoindre">
+<meta property="og:image" content="https://ziedtbini.github.io/j/apercu.png">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(#17513b,#0f3626 40%,#0a2519) fixed;color:#f7f0de;font-family:-apple-system,system-ui,sans-serif;text-align:center;padding:48px 22px}
+main{max-width:360px;margin:0 auto}.ar{font:700 42px Georgia,serif;color:#f4c84c}h1{font:700 27px Georgia,serif;margin:14px 0 30px}
+.lab{opacity:.65;font-size:11px;letter-spacing:3px;text-transform:uppercase}.code{font:700 46px Georgia,serif;letter-spacing:9px;color:#f4c84c;margin:8px 0 36px;user-select:all}
+a{display:block;border-radius:16px;padding:16px;font:700 17px Georgia,serif;text-decoration:none;margin-bottom:14px}
+.go{background:linear-gradient(#fbd768,#ecb52f);color:#2a1d08}.store{border:1.5px solid rgba(212,176,90,.55);color:#f7f0de}p.h{font-size:13px;opacity:.65}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+  <div class="ar" lang="ar" dir="rtl">شكبّة</div>
+  <h1 id="title">Ton ami t'attend</h1>
+  <div id="room">
+    <div class="lab" id="lab">Code du salon</div>
+    <div class="code" id="code"></div>
+    <a class="go" id="open" href="#">Ouvrir dans l'app</a>
+  </div>
+  <a class="store" id="store" href="https://apps.apple.com/app/id6759814519">Télécharger sur l'App Store</a>
+  <p class="h" id="hint">Pas encore l'app ? Installe-la puis retouche le lien.</p>
+</main>
+<script>
+(function () {
+  var T = {
+    fr: ["Ton ami t'attend", "Code du salon", "Ouvrir dans l'app", "Télécharger sur l'App Store", "Pas encore l'app ? Installe-la puis retouche le lien.", "Lien incomplet. Demande un nouveau lien."],
+    ar: ["صاحبك يستنّى فيك", "رمز الصالون", "حلّ التطبيق", "نزّل من App Store", "ما عندكش التطبيق؟ نزّلو ومن بعد عاود إلمس الرابط.", "الرابط ناقص. أطلب رابط جديد."],
+    en: ["Your friend is waiting", "Room code", "Open in the app", "Download on the App Store", "No app yet? Install it, then tap the link again.", "Incomplete link. Ask for a new one."],
+    it: ["Il tuo amico ti aspetta", "Codice stanza", "Apri nell'app", "Scarica dall'App Store", "Non hai l'app? Installala e tocca di nuovo il link.", "Link incompleto. Chiedine uno nuovo."],
+    de: ["Dein Freund wartet", "Raumcode", "In der App öffnen", "Im App Store laden", "Noch keine App? Installiere sie und tippe den Link erneut an.", "Unvollständiger Link. Bitte um einen neuen."]
+  };
+  var lang = (navigator.language || "fr").slice(0, 2);
+  var s = T[lang] || T.fr;
+  if (!T[lang]) lang = "fr";
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  var el = function (id) { return document.getElementById(id); };
+  var code = (new URLSearchParams(location.search).get("c") || "").toUpperCase();
+  var ok = /^[A-Z0-9]{4,8}$/.test(code);
+  el("title").textContent = ok ? s[0] : s[5];
+  el("lab").textContent = s[1];
+  el("open").textContent = s[2];
+  el("store").textContent = s[3];
+  el("hint").textContent = s[4];
+  el("room").hidden = !ok;
+  if (ok) {
+    el("code").textContent = code;
+    el("code").dir = "ltr";
+    el("open").href = "chkobba://rejoindre/" + code;
+  }
+})();
+</script>
+</body>
+</html>
